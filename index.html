@@ -2,145 +2,127 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#101114">
-  <title>Shell Car Control — Demo</title>
+  <title>Shell Racing Legends Control</title>
   <style>
-    :root { color-scheme: dark; --bg:#101114; --panel:#191b20; --line:#2d3038; --muted:#a3a6b0; --text:#f4f4f6; --red:#ff453a; --green:#41d17d; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; padding:24px 16px max(24px, env(safe-area-inset-bottom)); background:radial-gradient(ellipse at 50% -10%, #332022 0, var(--bg) 55%); color:var(--text); font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    main { width:min(100%,520px); margin:auto; }
-    header { display:flex; align-items:center; justify-content:space-between; margin:4px 0 22px; }
-    .brand { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
-    .mark { width:32px; height:32px; display:grid; place-items:center; border-radius:10px; background:var(--red); color:white; font-size:18px; }
-    .tag { color:var(--muted); font-size:11px; letter-spacing:.12em; }
-    h1 { margin:0; font-size:clamp(28px,8vw,38px); line-height:1.05; letter-spacing:-.04em; }
-    .sub { margin:8px 0 20px; color:var(--muted); }
-    .notice { padding:13px 14px; border:1px solid #6b542b; border-radius:14px; background:#282216; color:#f4d28d; font-size:13px; }
-    .notice strong { color:#ffe3a2; }
-    .card { margin-top:14px; padding:18px; border:1px solid var(--line); border-radius:20px; background:color-mix(in srgb,var(--panel) 94%,transparent); box-shadow:0 12px 35px #0003; }
-    .row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    .label { font-size:11px; color:var(--muted); font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
-    .connection { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:13px; }
-    .dot { width:9px; height:9px; border-radius:50%; background:#858995; box-shadow:0 0 10px #85899555; }
-    .dot.on { background:var(--green); box-shadow:0 0 12px #41d17d88; }
-    button { min-height:48px; border:1px solid var(--line); border-radius:13px; padding:0 16px; background:#24262c; color:var(--text); font:inherit; font-weight:700; cursor:pointer; touch-action:manipulation; }
-    button:active { transform:scale(.98); }
-    button:disabled { opacity:.55; cursor:wait; }
-    button.primary { width:100%; margin-top:16px; border:0; background:var(--red); color:white; }
-    button.secondary { color:var(--muted); }
-    .status { min-height:20px; margin:10px 0 0; color:var(--muted); font-size:12px; }
-    .dial { position:relative; width:min(78vw,270px); aspect-ratio:1; margin:20px auto 16px; display:grid; place-content:center; text-align:center; border-radius:50%; background:radial-gradient(circle at center,#1d1f24 58%,transparent 59%), conic-gradient(from 220deg,var(--red) 0deg,var(--red) var(--progress,0deg),#353840 var(--progress,0deg),#353840 280deg,transparent 280deg); }
-    .dial:before { content:""; position:absolute; inset:12px; border:1px solid #ffffff0c; border-radius:50%; }
-    .speed { font-size:clamp(58px,16vw,76px); font-weight:750; line-height:1; letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
-    .unit { margin-top:7px; color:var(--muted); font-size:12px; letter-spacing:.2em; }
-    .demo-chip { position:absolute; bottom:22%; left:50%; transform:translateX(-50%); padding:3px 8px; border:1px solid #3b3e46; border-radius:20px; color:var(--muted); font-size:9px; font-weight:700; letter-spacing:.12em; }
-    input[type=range] { width:100%; accent-color:var(--red); }
-    .scale { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; }
-    .controls { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .control { min-height:90px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; text-align:left; }
-    .icon { font-size:22px; }
-    .control.active { border-color:#a53a35; background:#351f20; }
-    .control small { color:var(--muted); font-size:11px; font-weight:500; }
-    footer { padding:16px 4px; color:var(--muted); text-align:center; font-size:11px; }
-    @media (prefers-reduced-motion:no-preference) { button { transition:transform .12s,background .16s; } }
+    :root{color-scheme:dark;--bg:#101114;--panel:#191b20;--line:#2d3038;--muted:#a3a6b0;--text:#f4f4f6;--red:#ff453a;--green:#41d17d;--yellow:#ffd200}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100vh;padding:18px 14px max(18px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -10%,#332022 0,var(--bg) 55%);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;user-select:none}main{width:min(100%,560px);margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:13px;letter-spacing:.12em}.mark{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--red)}.tag{color:var(--muted);font-size:10px;letter-spacing:.12em}
+    h1{font-size:28px;letter-spacing:-.04em;margin:0}.sub{color:var(--muted);margin:3px 0 12px;font-size:13px}.card{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:18px;background:#191b20ed}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.label{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.13em}.connection{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:9px;height:9px;border-radius:50%;background:#858995}.dot.on{background:var(--green);box-shadow:0 0 12px #41d17d88}
+    button{min-height:48px;border:1px solid var(--line);border-radius:13px;padding:0 14px;background:#24262c;color:var(--text);font:inherit;font-weight:800;touch-action:none}button:active,button.on{transform:scale(.98)}button.primary{width:100%;margin-top:12px;border:0;background:var(--red);color:#fff}button.all{margin-top:8px;width:100%;background:transparent;color:var(--muted)}button.on{border-color:#a53a35;background:#351f20}.status{min-height:18px;margin:8px 0 0;color:var(--muted);font-size:12px}
+    .dial{width:min(62vw,220px);aspect-ratio:1;margin:8px auto;display:grid;place-content:center;text-align:center;border-radius:50%;background:radial-gradient(circle at center,#1d1f24 58%,transparent 59%),conic-gradient(from 220deg,var(--red) 0deg,var(--red) var(--progress,0deg),#353840 var(--progress,0deg),#353840 280deg,transparent 280deg)}.speed{font-size:58px;font-weight:800;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.unit{margin-top:5px;color:var(--muted);font-size:10px;letter-spacing:.18em}
+    .drive{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pad{display:grid;grid-template-columns:repeat(3,76px);grid-template-rows:repeat(2,76px);justify-content:center;gap:8px}.driveButton{width:76px;height:76px;border-radius:50%;font-size:28px}.driveButton[data-key="left"]{grid-column:1;grid-row:2}.driveButton[data-key="right"]{grid-column:3;grid-row:2}.driveButton[data-key="back"]{grid-column:2;grid-row:2}.driveButton[data-key="forward"]{grid-column:2;grid-row:1}
+    .toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.toggle{min-height:70px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left}.toggle small{color:var(--muted);font-size:10px;font-weight:600}.toggle.on{border-color:#b08c22;background:#352f1d}
+    @media(max-width:390px){.drive{grid-template-columns:1fr}.pad{margin:4px auto}.toggles{grid-template-columns:1fr 1fr}}
   </style>
 </head>
 <body>
-  <main>
-    <header><div class="brand"><span class="mark">S</span> Shell Car</div><span class="tag">BROWSER DEMO</span></header>
-    <h1>Drive interface</h1>
-    <p class="sub">SF90 Spider · Bluetooth test</p>
+<main>
+  <header><div class="brand"><span class="mark">S</span> Shell Racing</div><span class="tag">LIVE BLE</span></header>
+  <h1>SF90 Spider</h1><p class="sub">1:41 · Bluetooth control</p>
 
-    <div class="notice"><strong>Demo only:</strong> The Bluetooth protocol for this car isn’t identified yet. Headlights, turbo, and speed below change this screen only—they do not control the car or change its real speed.</div>
+  <section class="card">
+    <div class="row"><span class="label">Bluetooth</span><span class="connection"><span id="dot" class="dot"></span><span id="connectionText">Not connected</span></span></div>
+    <button id="connectButton" class="primary" type="button">Connect to car</button>
+    <button id="allButton" class="all" type="button">Show all Bluetooth devices</button>
+    <p id="status" class="status" role="status" aria-live="polite">Car must be powered on and not connected to the official app.</p>
+  </section>
 
-    <section class="card" aria-label="Bluetooth connection">
-      <div class="row"><span class="label">Bluetooth</span><span class="connection"><span id="dot" class="dot"></span><span id="connectionText">Not connected</span></span></div>
-      <button id="connectButton" class="primary" type="button">Connect to car</button>
-      <p id="status" class="status" role="status" aria-live="polite">Tap Connect and choose the car in Bluefy’s Bluetooth picker.</p>
-    </section>
+  <section class="card">
+    <div class="row"><span class="label">Display</span><span id="battery" class="tag">BATTERY --</span></div>
+    <div id="dial" class="dial" style="--progress:0deg"><span id="speed" class="speed">0</span><span class="unit">DISPLAY KM/H</span></div>
+  </section>
 
-    <section class="card" aria-label="Demo speedometer">
-      <div class="row"><span class="label">Speedometer</span><span class="tag">SIMULATED</span></div>
-      <div id="dial" class="dial" style="--progress:0deg"><span id="speed" class="speed">0</span><span class="unit">KM/H</span><span class="demo-chip">DEMO</span></div>
-      <input id="speedRange" type="range" min="0" max="30" value="0" aria-label="Demo speed from zero to thirty kilometers per hour">
-      <div class="scale"><span>0</span><span>15</span><span>30</span></div>
-    </section>
-
-    <section class="card" aria-label="Demo controls">
-      <div class="row" style="margin-bottom:14px"><span class="label">Controls</span><span class="tag">SCREEN ONLY</span></div>
-      <div class="controls">
-        <button id="lightsButton" class="control" type="button" aria-pressed="false"><span class="icon" aria-hidden="true">☼</span><span>Headlights</span><small id="lightsState">Off · demo</small></button>
-        <button id="turboButton" class="control" type="button" aria-pressed="false"><span class="icon" aria-hidden="true">⚡</span><span>Turbo mode</span><small id="turboState">Off · demo</small></button>
+  <section class="card">
+    <div class="row" style="margin-bottom:10px"><span class="label">Driving</span><span class="tag">HOLD BUTTONS</span></div>
+    <div class="drive">
+      <div class="pad">
+        <button class="driveButton" data-key="forward" type="button" aria-label="Forward">▲</button>
+        <button class="driveButton" data-key="left" type="button" aria-label="Left">◀</button>
+        <button class="driveButton" data-key="back" type="button" aria-label="Reverse">▼</button>
+        <button class="driveButton" data-key="right" type="button" aria-label="Right">▶</button>
       </div>
-    </section>
-    <footer>Bluetooth connection can be tested here; driving commands require the car’s supported protocol.</footer>
-  </main>
-  <script>
-    (() => {
-      const connectButton = document.querySelector('#connectButton');
-      const status = document.querySelector('#status');
-      const connectionText = document.querySelector('#connectionText');
-      const dot = document.querySelector('#dot');
-      let device = null;
+      <div class="toggles">
+        <button id="lightsButton" class="toggle" type="button" aria-pressed="false"><span>💡</span><span>Headlights</span><small id="lightsState">Off</small></button>
+        <button id="turboButton" class="toggle" type="button" aria-pressed="false"><span>⚡</span><span>Turbo</span><small id="turboState">Off</small></button>
+        <button id="modeButton" class="toggle" type="button" aria-pressed="false"><span>1</span><span>Drive mode</span><small id="modeState">Mode 1</small></button>
+        <button id="donutButton" class="toggle" type="button" aria-pressed="false"><span>🌀</span><span>Donut</span><small id="donutState">Hold</small></button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(()=>{
+  const SVC='0000fff0-0000-1000-8000-00805f9b34fb';
+  const CHR='0000fff1-0000-1000-8000-00805f9b34fb';
+  const BAT='0000180f-0000-1000-8000-00805f9b34fb';
+  const BATC='00002a19-0000-1000-8000-00805f9b34fb';
+  const STATUS='0000fff2-0000-1000-8000-00805f9b34fb';
+  const state={mode:1,forward:0,back:0,left:0,right:0,lights:0,turbo:0,donut:0};
+  let characteristic=null, device=null, busy=false;
+  const status=document.querySelector('#status'), dot=document.querySelector('#dot'), connectionText=document.querySelector('#connectionText');
 
-      function showConnection(connected) {
-        connectionText.textContent = connected ? 'BLE connected' : 'Not connected';
-        dot.classList.toggle('on', connected);
-        connectButton.textContent = connected ? 'Disconnect' : 'Connect to car';
-        connectButton.classList.remove('secondary');
-      }
+  function packet(){return new Uint8Array([state.mode,state.forward,state.forward?0:state.back,state.left,state.left?0:state.right,state.lights,state.turbo,state.donut]);}
+  async function send(){
+    if(!characteristic||busy)return;
+    busy=true;
+    try{
+      const value=packet();
+      if(characteristic.writeValueWithoutResponse)await characteristic.writeValueWithoutResponse(value);
+      else await characteristic.writeValue(value);
+    }catch(error){status.textContent='Send failed: '+(error.message||error.name||error);}
+    busy=false;
+  }
+  setInterval(send,50);
 
-      connectButton.addEventListener('click', async () => {
-        if (device?.gatt?.connected) {
-          device.gatt.disconnect();
-          return;
-        }
-        if (!('bluetooth' in navigator)) {
-          status.textContent = 'Bluetooth is not available in this browser. Open this page in Bluefy on a supported iPhone or iPad.';
-          return;
-        }
-        connectButton.disabled = true;
-        status.textContent = 'Choose your car in the Bluetooth picker…';
-        try {
-          device = await navigator.bluetooth.requestDevice({ acceptAllDevices: true });
-          device.addEventListener('gattserverdisconnected', () => {
-            showConnection(false);
-            status.textContent = 'Bluetooth disconnected. Control buttons remain demo-only.';
-          });
-          if (!device.gatt) throw new Error('This device does not offer a Bluetooth GATT connection.');
-          await device.gatt.connect();
-          showConnection(true);
-          status.textContent = 'BLE link connected. No driving commands are sent by this demo.';
-        } catch (error) {
-          if (error.name === 'NotFoundError') status.textContent = 'No device selected.';
-          else if (error.name === 'SecurityError') status.textContent = 'Bluetooth needs a secure page (HTTPS) and a user tap to connect.';
-          else status.textContent = error.message || 'Could not connect. Check that the car is on and nearby.';
-          showConnection(false);
-        } finally {
-          connectButton.disabled = false;
-        }
-      });
+  function showConnected(connected,name){dot.classList.toggle('on',connected);connectionText.textContent=connected?'BLE connected':'Not connected';document.querySelector('#connectButton').textContent=connected?'Disconnect':'Connect to car';if(name)status.textContent='✅ '+name+' · close the official app before connecting';}
 
-      document.querySelector('#speedRange').addEventListener('input', (event) => {
-        const value = Number(event.currentTarget.value);
-        document.querySelector('#speed').textContent = String(value);
-        document.querySelector('#dial').style.setProperty('--progress', `${value / 30 * 280}deg`);
-      });
+  async function connect(all=false){
+    if(device?.gatt?.connected){device.gatt.disconnect();return}
+    if(!navigator.bluetooth){status.textContent='Open this page in Bluefy on iPhone/iPad. Safari on iPhone does not expose Web Bluetooth.';return}
+    try{
+      const options=all?{acceptAllDevices:true,optionalServices:[SVC,BAT,STATUS]}:{filters:[{namePrefix:'SL-'},{namePrefix:'Shell'},{services:[SVC]}],optionalServices:[SVC,BAT,STATUS]};
+      device=await navigator.bluetooth.requestDevice(options);
+      device.addEventListener('gattserverdisconnected',()=>{characteristic=null;showConnected(false);status.textContent='Disconnected';});
+      status.textContent='Connecting to '+(device.name||'car')+'…';
+      const server=await device.gatt.connect();
+      const service=await server.getPrimaryService(SVC);
+      characteristic=await service.getCharacteristic(CHR);
+      showConnected(true,device.name||'car');
+      try{const battery=await server.getPrimaryService(BAT);const bchar=await battery.getCharacteristic(BATC);await bchar.readValue();const update=()=>document.querySelector('#battery').textContent='BATTERY '+bchar.value.getUint8(0)+'%';update();await bchar.startNotifications();bchar.addEventListener('characteristicvaluechanged',update);}catch(e){}
+      try{const statusChar=await service.getCharacteristic(STATUS);await statusChar.startNotifications();statusChar.addEventListener('characteristicvaluechanged',event=>{const d=event.target.value;if(d.byteLength===8){state.lights=d.getUint8(5);state.turbo=d.getUint8(6);syncToggle(document.querySelector('#lightsButton'),'lightsState',state.lights?'On':'Off');syncToggle(document.querySelector('#turboButton'),'turboState',state.turbo?'On':'Off')}});}catch(e){}
+      await send();
+    }catch(error){status.textContent=error.name==='NotFoundError'?'No device selected. Try “Show all Bluetooth devices”.':(error.message||String(error));showConnected(false)}
+  }
+  document.querySelector('#connectButton').addEventListener('click',()=>connect(false));
+  document.querySelector('#allButton').addEventListener('click',()=>connect(true));
 
-      function setupToggle(buttonId, stateId, onText, offText) {
-        const button = document.querySelector(buttonId);
-        const state = document.querySelector(stateId);
-        button.addEventListener('click', () => {
-          const active = button.getAttribute('aria-pressed') !== 'true';
-          button.setAttribute('aria-pressed', String(active));
-          button.classList.toggle('active', active);
-          state.textContent = `${active ? onText : offText} · demo`;
-        });
-      }
-      setupToggle('#lightsButton', '#lightsState', 'On', 'Off');
-      setupToggle('#turboButton', '#turboState', 'On', 'Off');
-    })();
-  </script>
+  function hold(button,key){
+    const down=e=>{e.preventPrevent?.();e.preventDefault();state[key]=1;button.classList.add('on');send();updateDisplay();};
+    const up=e=>{e.preventDefault();state[key]=0;button.classList.remove('on');send();updateDisplay();};
+    button.addEventListener('touchstart',down,{passive:false});button.addEventListener('touchend',up,{passive:false});button.addEventListener('touchcancel',up,{passive:false});
+    button.addEventListener('mousedown',down);button.addEventListener('mouseup',up);button.addEventListener('mouseleave',up);
+  }
+  document.querySelectorAll('[data-key]').forEach(button=>hold(button,button.dataset.key));
+
+  function syncToggle(button,stateId,text){button.classList.toggle('on',!!state[button.dataset.state]);document.querySelector('#'+stateId).textContent=text}
+  function toggle(button,key,stateId,onText,offText){button.addEventListener('click',()=>{state[key]^=1;button.setAttribute('aria-pressed',String(!!state[key]));button.classList.toggle('on',!!state[key]);document.querySelector('#'+stateId).textContent=state[key]?onText:offText;send();updateDisplay();});}
+  document.querySelector('#lightsButton').dataset.state='lights';toggle(document.querySelector('#lightsButton'),'lights','lightsState','On','Off');
+  document.querySelector('#turboButton').dataset.state='turbo';toggle(document.querySelector('#turboButton'),'turbo','turboState','On','Off');
+  document.querySelector('#modeButton').addEventListener('click',()=>{state.mode=state.mode===1?2:1;document.querySelector('#modeButton').setAttribute('aria-pressed',String(state.mode===2));document.querySelector('#modeButton').classList.toggle('on',state.mode===2);document.querySelector('#modeButton span').textContent=String(state.mode);document.querySelector('#modeState').textContent='Mode '+state.mode;send();});
+  hold(document.querySelector('#donutButton'),'donut');
+
+  function updateDisplay(){
+    const moving=state.forward||state.back;
+    const display=moving?(state.turbo?300:240):0;
+    document.querySelector('#speed').textContent=display;
+    document.querySelector('#dial').style.setProperty('--progress',(display/300*280)+'deg');
+  }
+
+  addEventListener('keydown',e=>{const map={ArrowUp:'forward',ArrowDown:'back',ArrowLeft:'left',ArrowRight:'right',' ':'turbo'};if(map[e.key]&&e.key===' ')state.turbo=1;if(map[e.key]&&e.key!== ' ')state[map[e.key]]=1;send();updateDisplay();});
+  addEventListener('keyup',e=>{const map={ArrowUp:'forward',ArrowDown:'back',ArrowLeft:'left',ArrowRight:'right',' ':'turbo'};if(map[e.key]&&e.key===' ')state.turbo=0;if(map[e.key]&&e.key!== ' ')state[map[e.key]]=0;send();updateDisplay();});
+})();
+</script>
 </body>
 </html>

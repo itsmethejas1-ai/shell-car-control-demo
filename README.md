@@ -1,13 +1,32 @@
-# Shell Car Control — Demo
+# Shell Racing Legends — Live BLE Control
 
-A Bluefy-friendly, mobile-first browser interface prototype for testing Bluetooth Low Energy discovery and connection with a Shell SF90 Spider toy car.
+A Bluefy-friendly browser controller for supported Shell Racing Legends 1:41 cars.
 
-**Important:** The car's Bluetooth command protocol has not been identified. This page can test whether Bluefy can discover and establish a BLE GATT connection, but the headlights and turbo controls and the 0–30 km/h speedometer are screen-only demos. It does not send driving commands or change the toy's actual speed.
+## Supported control protocol
 
-## Open in Bluefy
+- Bluetooth name: usually `SL-SF90 Spider`, `SL-SF90 Spider N`, or another `SL-...` name
+- Service: `0000fff0-0000-1000-8000-00805f9b34fb`
+- Control characteristic: `0000fff1-0000-1000-8000-00805f9b34fb`
+- Status: `0000fff2-0000-1000-8000-00805f9b34fb`
+- Battery: `0000180f-...` / `00002a19-...`
+- Packet every 50 ms:
 
-After GitHub Pages deploys, open the Pages URL in Bluefy on an iPhone or iPad, tap **Connect to car**, and select the car in the Bluetooth picker. The car must be powered on and nearby. Bluetooth access requires HTTPS and browser support.
+```text
+[mode, forward, reverse, left, right, lights, turbo, donut]
+```
 
-## Publish
+## Controls
 
-The included GitHub Actions workflow deploys this static site on pushes to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** if it is not already enabled. The site URL is `https://itsmethejas1-ai.github.io/shell-car-control-demo/` once deployment succeeds.
+The page sends real BLE packets to the car: forward/reverse, steering, headlights, turbo, mode, and donut. Hold the driving buttons while pressing. Close the Shell Racing Legends app before connecting; a BLE toy generally allows only one active controller.
+
+## Live speed display
+
+A real speed sensor is not exposed by this protocol. The `240 km/h` and `300 km/h` display values are interface values for normal/turbo display and are not measured road speed.
+
+## Browser
+
+Use **Bluefy** on iOS or a browser with Web Bluetooth support on another device. Bluetooth requires HTTPS and the page URL must be opened directly by the user.
+
+## Public repository
+
+https://github.com/itsmethejas1-ai/shell-car-control-demo
