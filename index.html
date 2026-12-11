@@ -11,7 +11,7 @@
     header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:13px;letter-spacing:.12em}.mark{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--red)}.tag{color:var(--muted);font-size:10px;letter-spacing:.12em}
     h1{font-size:28px;letter-spacing:-.04em;margin:0}.sub{color:var(--muted);margin:3px 0 12px;font-size:13px}.card{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:18px;background:#191b20ed}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.label{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.13em}.connection{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:9px;height:9px;border-radius:50%;background:#858995}.dot.on{background:var(--green);box-shadow:0 0 12px #41d17d88}
     button{min-height:48px;border:1px solid var(--line);border-radius:13px;padding:0 14px;background:#24262c;color:var(--text);font:inherit;font-weight:800;touch-action:none}button:active,button.on{transform:scale(.98)}button.primary{width:100%;margin-top:12px;border:0;background:var(--red);color:#fff}button.all{margin-top:8px;width:100%;background:transparent;color:var(--muted)}button.on{border-color:#a53a35;background:#351f20}.status{min-height:18px;margin:8px 0 0;color:var(--muted);font-size:12px}
-    .dial{width:min(62vw,220px);aspect-ratio:1;margin:8px auto;display:grid;place-content:center;text-align:center;border-radius:50%;background:radial-gradient(circle at center,#1d1f24 58%,transparent 59%),conic-gradient(from 220deg,var(--red) 0deg,var(--red) var(--progress,0deg),#353840 var(--progress,0deg),#353840 280deg,transparent 280deg)}.speed{font-size:58px;font-weight:800;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.unit{margin-top:5px;color:var(--muted);font-size:10px;letter-spacing:.18em}
+    .gaugeCard{padding-bottom:8px}.gauge{width:min(100%,390px);display:block;margin:2px auto 0}.gaugeTrack{fill:none;stroke:#30343c;stroke-width:13;stroke-linecap:round}.gaugeProgress{fill:none;stroke:#ff453a;stroke-width:13;stroke-linecap:round;stroke-dasharray:0 490}.gaugeText{fill:#f4f4f6;text-anchor:middle;font-weight:800;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.gaugeLabel{fill:#a3a6b0;text-anchor:middle;font-size:11px;font-weight:700;letter-spacing:.16em}.gaugeTick{stroke:#747986;stroke-width:2}.gaugeTickMajor{stroke:#c7cad2;stroke-width:3}.gaugeNeedle{stroke:#f4f4f6;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 2px 3px #000)}.gaugeHub{fill:#ff453a;stroke:#f4f4f6;stroke-width:4}
     .drive{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pad{display:grid;grid-template-columns:repeat(3,76px);grid-template-rows:repeat(2,76px);justify-content:center;gap:8px}.driveButton{width:76px;height:76px;border-radius:50%;font-size:28px}.driveButton[data-key="left"]{grid-column:1;grid-row:2}.driveButton[data-key="right"]{grid-column:3;grid-row:2}.driveButton[data-key="back"]{grid-column:2;grid-row:2}.driveButton[data-key="forward"]{grid-column:2;grid-row:1}
     .toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.toggle{min-height:70px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left}.toggle small{color:var(--muted);font-size:10px;font-weight:600}.toggle.on{border-color:#b08c22;background:#352f1d}
     @media(max-width:390px){.drive{grid-template-columns:1fr}.pad{margin:4px auto}.toggles{grid-template-columns:1fr 1fr}}
@@ -31,7 +31,20 @@
 
   <section class="card">
     <div class="row"><span class="label">Display</span><span id="battery" class="tag">BATTERY --</span></div>
-    <div id="dial" class="dial" style="--progress:0deg"><span id="speed" class="speed">0</span><span class="unit">DISPLAY KM/H</span></div>
+    <div class="gaugeCard">
+      <svg class="gauge" viewBox="0 0 360 230" role="img" aria-label="Curved speedometer display">
+        <path class="gaugeTrack" d="M42 188 A150 150 0 0 1 318 188"/>
+        <path id="gaugeProgress" class="gaugeProgress" d="M42 188 A150 150 0 0 1 318 188"/>
+        <g>
+          <line class="gaugeTickMajor" x1="42" y1="188" x2="62" y2="188"/><line class="gaugeTick" x1="48" y1="130" x2="68" y2="137"/><line class="gaugeTick" x1="78" y1="82" x2="96" y2="94"/><line class="gaugeTickMajor" x1="180" y1="38" x2="180" y2="58"/><line class="gaugeTick" x1="282" y1="82" x2="264" y2="94"/><line class="gaugeTick" x1="312" y1="130" x2="292" y2="137"/><line class="gaugeTickMajor" x1="318" y1="188" x2="298" y2="188"/>
+        </g>
+        <text class="gaugeLabel" x="44" y="210">0</text><text class="gaugeLabel" x="118" y="62">60</text><text class="gaugeLabel" x="180" y="31">150</text><text class="gaugeLabel" x="242" y="62">240</text><text class="gaugeLabel" x="318" y="210">300</text>
+        <line id="gaugeNeedle" class="gaugeNeedle" x1="180" y1="188" x2="180" y2="78" transform="rotate(-120 180 188)"/>
+        <circle class="gaugeHub" cx="180" cy="188" r="10"/>
+        <text id="speed" class="gaugeText" x="180" y="168" font-size="44">0</text>
+        <text class="gaugeLabel" x="180" y="218">KM/H · DISPLAY</text>
+      </svg>
+    </div>
   </section>
 
   <section class="card">
@@ -117,7 +130,9 @@
     const moving=state.forward||state.back;
     const display=moving?(state.turbo?300:240):0;
     document.querySelector('#speed').textContent=display;
-    document.querySelector('#dial').style.setProperty('--progress',(display/300*280)+'deg');
+    const angle=-120+(display/300*240);
+    document.querySelector('#gaugeNeedle').setAttribute('transform','rotate('+angle+' 180 188)');
+    document.querySelector('#gaugeProgress').style.strokeDasharray=(display/300*490)+' 490';
   }
 
   addEventListener('keydown',e=>{const map={ArrowUp:'forward',ArrowDown:'back',ArrowLeft:'left',ArrowRight:'right',' ':'turbo'};if(map[e.key]&&e.key===' ')state.turbo=1;if(map[e.key]&&e.key!== ' ')state[map[e.key]]=1;send();updateDisplay();});
